@@ -10,9 +10,9 @@ from reportlab.platypus import (
 )
 
 def build_pdf():
-    md_path = "/Users/mimansajain/Desktop/FYP Project/OmniList_AI_Project_Plan.md"
-    pdf_path = "/Users/mimansajain/Desktop/FYP Project/OmniList_AI_Project_Plan.pdf"
-    artifact_pdf_path = "/Users/mimansajain/.gemini/antigravity/brain/30e5dd98-79f8-4e00-baf5-47b2a24ca89a/OmniList_AI_Project_Plan.pdf"
+    md_path = "/Users/mimansajain/Desktop/FYP Project/ListifyAI_Project_Plan.md"
+    pdf_path = "/Users/mimansajain/Desktop/FYP Project/ListifyAI_Project_Plan.pdf"
+    artifact_pdf_path = "/Users/mimansajain/.gemini/antigravity/brain/30e5dd98-79f8-4e00-baf5-47b2a24ca89a/ListifyAI_Project_Plan.pdf"
 
     with open(md_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -124,7 +124,7 @@ def build_pdf():
     story = []
 
     # Title & Subtitle
-    story.append(Paragraph("Project Roadmap: OmniList AI", title_style))
+    story.append(Paragraph("Project Roadmap: Listify AI", title_style))
     story.append(Paragraph("Universal Multimodal Multi-Agent E-Commerce Listing & Marketing Engine", subtitle_style))
     story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#7C3AED'), spaceAfter=12))
 

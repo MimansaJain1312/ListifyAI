@@ -1,7 +1,7 @@
-# Project Roadmap: OmniList AI
+# Project Roadmap: Listify AI
 ### Universal Multimodal Multi-Agent E-Commerce Listing & Marketing Engine
 
-**Project Name**: OmniList AI  
+**Project Name**: Listify AI  
 **Target Platforms**: Amazon, Flipkart, Shopify, D2C Storefronts, Social Commerce  
 **Product Scope**: Universal E-Commerce (Electronics, Fashion, Home & Kitchen, Beauty, Gadgets, Books, etc.)  
 **Core Stack**: React, JavaScript ES6+, Web Speech API, Multimodal LLM APIs (Claude 3.5 Sonnet / Gemini Vision), Multi-Agent Orchestration Engine.
@@ -10,7 +10,7 @@
 
 ## Architecture Overview
 
-OmniList AI evolves across **4 progressive phases**, moving from a standard form-based baseline to an autonomous Multimodal Multi-Agent ecosystem.
+Listify AI evolves across **4 progressive phases**, moving from a standard form-based baseline to an autonomous Multimodal Multi-Agent ecosystem.
 
 ```
 Phase 1: Baseline Platform & Form Infrastructure (No AI)
