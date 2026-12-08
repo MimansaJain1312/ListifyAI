@@ -79,6 +79,9 @@ Phase 1: Baseline Platform & Form Infrastructure (No AI)
   * **WhatsApp Business Agent**: Generates emoji-rich broadcast catalog messages.
   * **Creative Direction Agent**: Suggests product photography angles and marketing hooks.
 * **Multi-Agent Execution Visualizer**: Pipeline execution view displaying active agent status in real time.
+* **Buyer Product Q&A Chatbot with Seller Escalation & Two-Way Notifications**:
+  * Grounded AI chatbot on the buyer product detail page (`BuyerProductView`) that answers buyer questions strictly from known product knowledge (`title`, `description`, `qa`, `tags`, `heritage`, store info).
+  * Automatic escalation when information is missing: informs the buyer that the seller will be asked, sends an inquiry notification to the seller on `SellerDashboard`, lets the seller reply directly, notifies the buyer when answered, and optionally saves the answered Q&A to the product FAQ.
 
 ### Concepts & Principles
 * **Multi-Agent Systems (MAS)**: Distributing domain responsibilities across specialized autonomous agents rather than a single monolithic prompt.

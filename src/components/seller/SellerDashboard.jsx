@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home, Grid, Plus, Package, MapPin, AlertCircle, Search, Bell, Layers, Sparkles } from "lucide-react";
+import { Home, Grid, Plus, Package, MapPin, Search, Layers } from "lucide-react";
 import { C, sh, card, cardBlush, HERO_GRADIENT } from "../../styles/theme.js";
 import { Avatar, Btn, TopNav, ProductCard, LivelyPageBg } from "../shared/index.jsx";
 
@@ -10,7 +10,6 @@ const BOTTOM_TABS = [
 
 export default function SellerDashboard({ user, sellers, products, setPage, setSelectedProduct, onLogout, onBack }) {
   const [tab, setTab] = useState("home");
-  const [notifOpen, setNotifOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const seller = sellers[user.id] || user;
@@ -19,7 +18,6 @@ export default function SellerDashboard({ user, sellers, products, setPage, setS
     p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     p.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const unread = (seller.notifications || []).filter((n) => !n.read).length;
 
   const openProduct = (p) => {
     setSelectedProduct(p);
@@ -34,41 +32,10 @@ export default function SellerDashboard({ user, sellers, products, setPage, setS
         sellers={sellers}
         products={products}
         setSelectedProduct={setSelectedProduct}
-        onNotif={() => setNotifOpen(!notifOpen)}
-        notifCount={unread}
         onBack={onBack}
         onLogout={onLogout}
         setPage={setPage}
       />
-
-      {/* Notifications panel */}
-      {notifOpen && (
-        <div style={{
-          position: "fixed", top: 68, right: 16, zIndex: 200, width: 320,
-          ...card, padding: 16, boxShadow: sh(3),
-        }}>
-          <div style={{ fontWeight: 800, color: C.td, marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
-            <Bell size={15} color={C.p} /> Notifications
-          </div>
-          {(seller.notifications || []).length === 0 && (
-            <p style={{ color: C.tl, fontSize: 13 }}>No new notifications.</p>
-          )}
-          {(seller.notifications || []).map((n) => (
-            <div key={n.id} style={{
-              padding: "10px 12px",
-              background: n.read
-                ? "linear-gradient(135deg, rgba(255,255,255,0.75), #DCEFE9)"
-                : "linear-gradient(135deg, #D6EDE8, #B8DDD5)",
-              borderRadius: 10, marginBottom: 8,
-              border: `1px solid ${n.read ? C.bd : C.p}`,
-              fontSize: 13, color: C.td, display: "flex", alignItems: "flex-start", gap: 8,
-            }}>
-              <Sparkles size={14} color={C.p} style={{ marginTop: 2, flexShrink: 0 }} />
-              <span>{n.text}</span>
-            </div>
-          ))}
-        </div>
-      )}
 
       {/* SELLER HERO STRIP */}
       <div style={{
@@ -165,27 +132,6 @@ export default function SellerDashboard({ user, sellers, products, setPage, setS
                 </div>
               </div>
             </div>
-
-            {/* Buyer Inquiries / Recommendations */}
-            {seller.buyerAlert && (
-              <div style={{
-                ...cardBlush, padding: 16, marginBottom: 20,
-                display: "flex", gap: 12, alignItems: "flex-start",
-                borderLeft: `5px solid ${C.p}`,
-              }}>
-                <div style={{
-                  width: 38, height: 38, borderRadius: 10,
-                  background: "linear-gradient(135deg, #131B2E, #2E5077)",
-                  display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-                }}>
-                  <AlertCircle size={18} color="#FFD6DC" />
-                </div>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: C.td, marginBottom: 3 }}>Customer Inquiry Tip</div>
-                  <p style={{ fontSize: 13, color: C.tm, fontWeight: 600 }}>{seller.buyerAlert}</p>
-                </div>
-              </div>
-            )}
 
             {/* Recent Product List */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
